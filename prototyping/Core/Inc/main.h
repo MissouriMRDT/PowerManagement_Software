@@ -57,8 +57,6 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define HEARTBEAT_Pin GPIO_PIN_0
-#define HEARTBEAT_GPIO_Port GPIOC
 
 /* USER CODE BEGIN Private defines */
 
