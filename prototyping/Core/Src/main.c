@@ -27,29 +27,28 @@
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
-struct pins
-{
-	uint32_t pin0 = 0;
-	uint32_t pin1 = 0;
-	uint32_t pin2 = 0;
-	uint32_t pin3 = 0;
-	uint32_t pin4 = 0;
-	uint32_t pin5 = 0;
-	uint32_t pin6 = 0;
-	uint32_t pin7 = 0;
-	uint32_t pin8 = 0;
-}pins;
+struct pins {
+	uint32_t pin0;
+	uint32_t pin1;
+	uint32_t pin2;
+	uint32_t pin3;
+	uint32_t pin4;
+	uint32_t pin5;
+	uint32_t pin6;
+	uint32_t pin7;
+	uint32_t pin8;
+};
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define CELL1 12
-#define CELL2 13
-#define CELL3 0
-#define CELL4 15
-#define CELL5 18
-#define CELL6 3
-#define CELLT 9
+#define CELL1 ADC_CHANNEL_12
+#define CELL2 ADC_CHANNEL_13
+#define CELL3 ADC_CHANNEL_0
+#define CELL4 ADC_CHANNEL_15
+#define CELL5 ADC_CHANNEL_18
+#define CELL6 ADC_CHANNEL_3
+#define CELLT ADC_CHANNEL_9
 
 /* USER CODE END PD */
 
@@ -89,7 +88,7 @@ static void MX_SPI3_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 uint32_t getADCValue( uint32_t channel);
-void getVoltage(pins x);
+void getVoltage(struct pins voltage);
 /* USER CODE END 0 */
 
 /**
@@ -127,7 +126,7 @@ int main(void)
   MX_GPIO_Init();
   MX_ICACHE_Init();
   MX_ADC1_Init();
-  MX_ETH_Init();
+//  MX_ETH_Init();
   MX_SPI3_Init();
   /* USER CODE BEGIN 2 */
 
@@ -136,7 +135,7 @@ int main(void)
   uint32_t voltage;
   const uint32_t slope;
   const uint32_t b;
-  pins Voltage;
+  struct pins Voltage;
 
 
 
@@ -147,9 +146,9 @@ int main(void)
   while (1)
   {
 	  adcValue = getADCValue(ADC_CHANNEL_12);
-	  HAL_Delay(100);
+	  HAL_Delay(1);
 	  //add other channels
-	  getVoltage(Voltage);
+	  //getVoltage(Voltage);
 	  printf("Pin1: %d \n", adcValue);
 	  	  //put in math
 	  	 /* printf("%d Volts\n", voltage);
@@ -510,13 +509,12 @@ uint32_t getADCValue(uint32_t channel)
 	{
 		value = HAL_ADC_GetValue(&hadc1);
 	}
-
 	HAL_ADC_Stop(&hadc1);
 
 	return value;
 }
 
-void getVoltage(pins voltage)
+void getVoltage(struct pins voltage)
 {
 	voltage.pin0 = getADCValue(CELL1);
 	HAL_Delay(1);
